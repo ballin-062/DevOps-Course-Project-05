@@ -1,23 +1,27 @@
-# WEEK 6 STARTER DOCKERFILE
-# Complete each TODO using the Week 6 lecture and assignment instructions.
+## Week 6 Dockerfile for the SDI 4213 FastAPI inventory application.
 
-# TODO 1: Choose the Python 3.13 slim base image.
+# Python 3.13 slim base image.
 FROM python:3.13-slim
 
-# TODO 2: Set the working directory inside the image.
+# Don't write .pyc files; send output straight to `docker logs`.
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# Working directory inside the image.
 WORKDIR /app
 
-# TODO 3: Copy requirements.txt before copying the application source.
+# Copy requirements.txt first so the dependency layer is cached
+# and only rebuilt when requirements change.
 COPY requirements.txt .
 
-# TODO 4: Install Python dependencies without retaining the pip cache.
-# RUN ...
+# Install Python dependencies without keeping the pip cache.
+RUN pip install --no-cache-dir -r requirements.txt
 
-# TODO 5: Copy the app directory into the image.
-# COPY ...
+# Copy the application source.
+COPY app ./app
 
-# TODO 6: Document the FastAPI application port.
-# EXPOSE ...
+# Document the FastAPI application port.
+EXPOSE 8000
 
-# TODO 7: Start Uvicorn and bind to 0.0.0.0 on port 8000.
-# CMD [...]
+# Start Uvicorn on all interfaces so the published port is reachable.
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

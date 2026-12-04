@@ -1,13 +1,23 @@
 # WEEK 6 STARTER .dockerignore
 # Review this list and add anything else that should not enter the Docker build context.
+# Version control and CI configuration
+.git
+.github
 
-.venv/
-__pycache__/
+# Python environments, caches, and bytecode
+.venv
+__pycache__
 *.pyc
-.pytest_cache/
-.git/
-.github/
+.pytest_cache
+
+# Secrets
 .env
 
-# TODO: Decide whether tests/, docs/, and other development-only files
-# should be excluded from your final application image build context.
+# Build output from the CI packaging step
+dist
+
+# Development-only files not needed in the runtime image
+tests
+docs
+student-resources
+*.md
